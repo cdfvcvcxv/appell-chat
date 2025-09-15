@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Appell Chat</title>
+  <style>
+    /* Erwähnungsfunktion entfernt */
+    body {
+      font-family: 'Fira Mono', 'Consolas', 'Courier New', monospace;
+      background: #070707;
+      color: #00fff7;
+      letter-spacing: 0.5px;
+    }
+    #chat {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #101010;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 32px #00fff744, 0 0 8px #000;
+      border: 2px solid #ff00cc;
+    }
+    #messages {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+    #messages li {
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      background: #181818;
+      border-radius: 4px;
+      color: #00fff7;
+      border-left: 3px solid #ff00cc;
+      box-shadow: 0 0 8px #ff00cc44;
+      font-size: 1.08em;
+      font-family: inherit;
+      text-shadow: 0 0 2px #00fff7, 0 0 8px #ff00cc44;
+    }
+    #form {
+      display: flex;
+    }
+    #input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ff00cc;
+      background: #070707;
+      color: #00fff7;
+      font-family: inherit;
+      font-size: 1em;
+      outline: none;
+      box-shadow: 0 0 8px #ff00cc44;
+    }
+    #send {
+      padding: 8px 16px;
+      border: none;
+      background: linear-gradient(90deg, #ff00cc 0%, #00fff7 100%);
+      color: #070707;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 1px 8px #00fff744;
+      font-weight: bold;
+      text-shadow: 0 0 2px #00fff7, 0 0 8px #ff00cc44;
+      transition: background 0.2s;
+    }
+    #send:hover {
+      background: linear-gradient(90deg, #00fff7 0%, #ff00cc 100%);
+      color: #fff;
+    }
+    #username-container input, #username-container button {
+      background: #070707;
+      color: #00fff7;
+      border: 1px solid #ff00cc;
+      border-radius: 4px;
+      margin-right: 4px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 1em;
+      box-shadow: 0 0 8px #ff00cc44;
+    }
+    #users span {
+      background: #181818;
+      color: #ff00cc;
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin-right: 6px;
+      border: 1px solid #00fff7;
+      display: inline-block;
+      font-family: inherit;
+      font-size: 1em;
+      box-shadow: 0 0 8px #00fff744;
+    }
+    #users button {
+      background: linear-gradient(90deg, #ff00cc 0%, #00fff7 100%);
+      color: #070707;
+      border: none;
+      border-radius: 4px;
+      margin-left: 4px;
+      cursor: pointer;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 1em;
+      box-shadow: 0 0 8px #ff00cc44;
+      font-weight: bold;
+      text-shadow: 0 0 2px #00fff7, 0 0 8px #ff00cc44;
+    }
+    #users button:hover {
+      background: linear-gradient(90deg, #00fff7 0%, #ff00cc 100%);
+      color: #fff;
+    }
+    #kick-box {
+      background: #101010;
+      border: 2px solid #ff00cc;
+      color: #00fff7;
+      box-shadow: 0 0 16px #ff00cc44, 0 0 8px #00fff744;
+      font-family: inherit;
+    }
+    #kick-box input {
+      background: #070707;
+      color: #ff00cc;
+      border: 1px solid #00fff7;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1em;
+      box-shadow: 0 0 8px #00fff744;
+    }
+    #kick-box button {
+      background: linear-gradient(90deg, #ff00cc 0%, #00fff7 100%);
+      color: #070707;
+      border: none;
+      border-radius: 4px;
+      margin-left: 4px;
+      cursor: pointer;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 1em;
+      box-shadow: 0 0 8px #ff00cc44;
+      font-weight: bold;
+      text-shadow: 0 0 2px #00fff7, 0 0 8px #ff00cc44;
+    }
+    #kick-box button:hover {
+      background: linear-gradient(90deg, #00fff7 0%, #ff00cc 100%);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Prelogin-Button entfernt -->
+  <!-- Button und Container entfernt -->
+  <div id="chat">
+  <!-- Musik-Script entfernt -->
+  <h2>Appell Chat</h2>
+  <div id="username-container">
+    <input id="username" type="text" placeholder="Benutzername..." />
+    <input id="admin-password" type="password" placeholder="Admin-Passwort..." style="display:none; margin-top:6px;" />
+    <button id="set-username">Starten</button>
+    <div id="username-error" style="color:#ff00cc; margin-top:5px;"></div>
+  </div>
+  <div id="online-count" style="display:none; margin-bottom:10px; font-weight:bold; color:#00fff7;"></div>
+  <div id="users" style="display:none; margin-bottom:10px;"></div>
+  <div id="kick-box" style="position:fixed; bottom:20px; right:20px; width:220px; background:#232323; border:1px solid #333; border-radius:8px; box-shadow:0 2px 16px rgba(0,0,0,0.7); padding:16px; display:none; z-index:1000;">
+    <div style="margin-bottom:8px; font-weight:bold;">Kick-Panel</div>
+    <input type="password" id="kick-password" placeholder="Passwort..." style="width:100%; margin-bottom:8px; background:#181818; color:#e0e0e0; border:1px solid #444; border-radius:4px; padding:6px;" />
+    <div id="kick-users"></div>
+  </div>
+  <ul id="messages"></ul>
+  <form id="form" autocomplete="off" style="display:none;">
+    <input id="input" type="text" placeholder="Nachricht..." />
+    <button id="send">Senden</button>
+  </form>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // Prelogin-Button-Logik entfernt
+    // Button-Logik entfernt
+    const socket = io();
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+    const messages = document.getElementById('messages');
+  const usersDiv = document.getElementById('users');
+  const onlineCountDiv = document.getElementById('online-count');
+  const kickBox = document.getElementById('kick-box');
+  const kickPassword = document.getElementById('kick-password');
+  const kickUsersDiv = document.getElementById('kick-users');
+    // Kick-Panel anzeigen
+    function showKickPanel() {
+      kickBox.style.display = '';
+      updateKickUserList([]);
+    }
+
+    function hideKickPanel() {
+      kickBox.style.display = 'none';
+      kickPassword.value = '';
+      kickUsersDiv.innerHTML = '';
+    }
+
+    function updateKickUserList(list) {
+      kickUsersDiv.innerHTML = '';
+      list.forEach(function(user) {
+        if (user !== username) {
+          const userElem = document.createElement('div');
+          userElem.textContent = user;
+          userElem.style.display = 'inline-block';
+          userElem.style.marginRight = '8px';
+          const kickBtn = document.createElement('button');
+          kickBtn.textContent = 'Kick';
+          kickBtn.style.marginLeft = '4px';
+          kickBtn.onclick = function() {
+            socket.emit('kick', { target: user, password: kickPassword.value });
+          };
+          userElem.appendChild(kickBtn);
+          kickUsersDiv.appendChild(userElem);
+        }
+      });
+    }
+
+    // Kick-Panel nur für admin
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'k' && !kickBox.style.display && username.toLowerCase() === 'admin') {
+        showKickPanel();
+      }
+      if (e.key === 'Escape') {
+        hideKickPanel();
+      }
+    });
+
+    // Admin braucht kein Kick-Passwort mehr
+    kickPassword.style.display = 'none';
+    const usernameContainer = document.getElementById('username-container');
+    const usernameInput = document.getElementById('username');
+  const setUsernameBtn = document.getElementById('set-username');
+  const adminPasswordInput = document.getElementById('admin-password');
+  const usernameError = document.getElementById('username-error');
+  let username = '';
+
+    usernameInput.addEventListener('input', function() {
+      if (usernameInput.value.trim().toLowerCase() === 'admin') {
+        adminPasswordInput.style.display = '';
+      } else {
+        adminPasswordInput.style.display = 'none';
+        adminPasswordInput.value = '';
+      }
+      usernameError.textContent = '';
+    });
+
+    setUsernameBtn.addEventListener('click', function() {
+      const name = usernameInput.value.trim();
+      if (!name) return;
+      if (name.toLowerCase() === 'admin') {
+        if (adminPasswordInput.value !== 'zwgsygs345') {
+          usernameError.textContent = 'Falsches Admin-Passwort!';
+          return;
+        }
+      }
+      usernameError.textContent = '';
+      finishLogin(name);
+    });
+
+    function finishLogin(name, picData) {
+  username = name;
+  usernameContainer.style.display = 'none';
+  messages.style.display = '';
+  form.style.display = 'flex';
+  usersDiv.style.display = '';
+  socket.emit('join', { username: name });
+    }
+
+    let kicked = false;
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (input.value && username && !kicked) {
+        socket.emit('chat message', { user: username, text: input.value });
+        input.value = '';
+      }
+    });
+
+    socket.on('chat message', function(msg) {
+      const item = document.createElement('li');
+      item.innerHTML = `<span>${msg.user}:</span> ` + msg.text;
+      messages.appendChild(item);
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+
+
+
+    socket.on('user list', function(list) {
+      usersDiv.innerHTML = '';
+      onlineCountDiv.style.display = '';
+      onlineCountDiv.textContent = `Online: ${list.length}`;
+      list.forEach(function(user) {
+        const userElem = document.createElement('span');
+        userElem.textContent = user;
+        userElem.style.marginRight = '10px';
+        usersDiv.appendChild(userElem);
+      });
+      // Wenn Kick-Panel offen und Passwort korrekt, aktualisiere die Liste
+      if (kickBox.style.display !== 'none' && kickPassword.value === 'vfrt') {
+        updateKickUserList(list);
+      }
+    });
+
+    socket.on('kicked', function() {
+      kicked = true;
+      form.style.display = 'none';
+      messages.style.display = 'none';
+      usersDiv.style.display = 'none';
+  usernameContainer.style.display = '';
+  usernameInput.value = '';
+  alert('Du wurdest aus dem Chat entfernt!');
+    });
+  </script>
+</body>
+</html>
